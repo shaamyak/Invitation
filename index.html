@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ഋതുമംഗളം · Samiksha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Malayalam:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <!--
+    Local media files (keep in the same folder as index.html):
+    - Audio: celebration-song.mp4
+    - Hero portrait: samiksha-portrait.jpeg
+    - Countdown backgrounds: countdown-photo-1.jpeg, countdown-photo-2.jpeg, countdown-photo-3.jpeg, countdown-photo-4.jpeg
+    - Gallery photos: samiksha-gallery-1.jpeg ... samiksha-gallery-6.jpeg
+  -->
+  <style>
+    :root{
+      --cream:#f5edd9;
+      --paper:#fbf5e8;
+      --gold:#b78b38;
+      --gold-bright:#e5c36c;
+      --green:#183c2d;
+      --green-deep:#0b1a13;
+      --maroon:#752f36;
+      --turmeric:#e5a724;
+      --jasmine:#fffdf6;
+      --ink:#302a20;
+      --muted:#69583a;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family:'DM Sans',sans-serif;
+      background-color:var(--cream);
+      /* Subtle palm-leaf (thalayola) fiber lines & warm paper grain */
+      background-image:
+        repeating-linear-gradient(0deg,rgba(167,137,80,.055) 0 1px,transparent 1px 28px),
+        repeating-linear-gradient(90deg,rgba(167,137,80,.025) 0 2px,transparent 2px 16px),
+        radial-gradient(#9d7b3b18 .75px,transparent .75px);
+      background-size:100% 28px,16px 100%,7px 7px;
+    }
+    body.locked{overflow:hidden}
+
+    /* Woven kasavu outer frame */
+    .frame{
+      min-height:100vh;
+      border:8px double var(--gold);
+      padding:4px;
+      position:relative;
+    }
+    .kasavu-weave{
+      height:10px;
+      background:
+        linear-gradient(90deg,var(--green) 0 24px,var(--maroon) 24px 32px,var(--turmeric) 32px 44px,var(--gold-bright) 44px 72px,var(--maroon) 72px 80px,var(--cream) 80px 96px);
+      background-size:96px 100%;
+      border-top:1px solid var(--gold);
+      border-bottom:1px solid var(--gold);
+      opacity:.9;
+    }
+
+    /* 1. Dark temple-night opening lamp screen */
+    #welcome{
+      position:fixed;
+      inset:0;
+      z-index:40;
+      display:grid;
+      place-items:center;
+      align-content:center;
+      text-align:center;
+      padding:28px 22px;
+      background:
+        radial-gradient(circle at 50% 42%,rgba(229,167,36,.12) 0%,transparent 48%),
+        radial-gradient(ellipse at 50% 45%,#1c3b2a 0%,#0d1e15 58%,#07110c 100%);
+      color:#fff0c7;
+      cursor:pointer;
+      transition:opacity .7s ease,visibility .7s ease;
+    }
+    #welcome::before{
+      content:'';
+      position:absolute;
+      inset:14px;
+      border:3px double rgba(229,195,108,.45);
+      pointer-events:none;
+    }
+    #welcome.gone{
+      opacity:0;
+      visibility:hidden;
+      pointer-events:none;
+    }
+    .lamp-wrap{
+      position:relative;
+      width:140px;
+      height:190px;
+      display:grid;
+      place-items:center;
+      margin:0 auto;
+    }
+    .lamp-halo{
+      position:absolute;
+      top:6px;
+      left:50%;
+      width:120px;
+      height:120px;
+      transform:translateX(-50%) scale(.75);
+      border-radius:50%;
+      background:radial-gradient(circle,rgba(255,220,115,.65) 0%,rgba(229,167,36,.28) 42%,transparent 72%);
+      opacity:.22;
+      transition:opacity .45s ease,transform .45s ease;
+      pointer-events:none;
+    }
+    .lamp-svg{
+      width:116px;
+      height:170px;
+      position:relative;
+      z-index:1;
+      filter:drop-shadow(0 8px 18px rgba(0,0,0,.55));
+    }
+    .lamp-flames{
+      opacity:.28;
+      transform-origin:60px 38px;
+      transform:scale(.75);
+      transition:opacity .35s ease,transform .35s ease;
+    }
+    #welcome.lit .lamp-halo{
+      opacity:1;
+      transform:translateX(-50%) scale(1.32);
+    }
+    #welcome.lit .lamp-flames{
+      opacity:1;
+      transform:scale(1.08);
+      animation:flameFlicker 1.8s ease-in-out infinite alternate;
+    }
+    #welcome p{
+      margin:18px 0 0;
+      font:500 1.05rem 'Playfair Display',serif;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:var(--gold-bright);
+    }
+    .welcome-sub{
+      margin-top:8px;
+      font:500 .95rem 'Noto Serif Malayalam',serif;
+      color:rgba(255,240,206,.78);
+    }
+
+    /* Sticky navigation */
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:15;
+      background:#f5edd9f2;
+      backdrop-filter:blur(6px);
+      border-bottom:1px solid #b78b3870;
+    }
+    .nav{
+      display:flex;
+      justify-content:center;
+      gap:clamp(18px,6vw,56px);
+      padding:13px 14px;
+    }
+    .nav a{
+      color:var(--green);
+      text-decoration:none;
+      font-size:.75rem;
+      font-weight:600;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      padding:2px 0;
+      border-bottom:1px solid transparent;
+      transition:color .2s ease,border-color .2s ease;
+    }
+    .nav a:hover,.nav a:focus-visible{
+      color:var(--maroon);
+      border-bottom-color:var(--gold);
+      outline:none;
+    }
+
+    /* 2. Full-screen Hero */
+    .hero{
+      min-height:calc(100svh - 56px);
+      display:grid;
+      place-items:center;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+      background:
+        linear-gradient(180deg,#12291de0,#163626cc 55%,#10251be8),
+        radial-gradient(ellipse at center,#3e6840,#0f2319);
+      color:#fff8e8;
+      padding:56px 20px 64px;
+    }
+    .arch{
+      position:absolute;
+      width:min(86vw,520px);
+      height:90%;
+      border:2px solid rgba(226,190,103,.72);
+      border-bottom:0;
+      border-radius:50% 50% 0 0;
+      top:7%;
+      pointer-events:none;
+      box-shadow:inset 0 0 0 6px rgba(226,190,103,.12);
+    }
+    .hero-leaf{
+      position:absolute;
+      width:clamp(110px,28vw,200px);
+      height:auto;
+      opacity:.3;
+      pointer-events:none;
+    }
+    .hero-leaf.left{left:-24px;bottom:-12px;transform:rotate(-16deg)}
+    .hero-leaf.right{right:-24px;bottom:-12px;transform:scaleX(-1) rotate(-16deg)}
+    .hero-garland{
+      position:absolute;
+      top:0;
+      left:50%;
+      transform:translateX(-50%);
+      width:min(96vw,560px);
+      height:auto;
+      opacity:.9;
+      pointer-events:none;
+    }
+    .hero-inner{
+      position:relative;
+      z-index:1;
+      max-width:640px;
+      width:100%;
+    }
+    .hero-crest{
+      width:52px;
+      height:42px;
+      margin:0 auto 14px;
+      display:block;
+      opacity:.92;
+    }
+    .portrait{
+      width:clamp(158px,42vw,228px);
+      aspect-ratio:1;
+      border-radius:50%;
+      margin:0 auto 22px;
+      border:5px solid #d7b760;
+      box-shadow:0 0 0 6px rgba(245,237,217,.16),0 14px 32px rgba(0,0,0,.35);
+      overflow:hidden;
+      background:#1d3f2e;
+    }
+    .portrait img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center center;
+      display:block;
+    }
+    .hero-jasmine{
+      color:var(--jasmine);
+      letter-spacing:.35em;
+      font-size:.9rem;
+      opacity:.9;
+    }
+    .hero h1{
+      font:700 clamp(2.55rem,11vw,4.9rem)/1.25 'Noto Serif Malayalam',serif;
+      color:#f4d57b;
+      margin:10px 0 6px;
+      text-shadow:0 2px 14px rgba(0,0,0,.35);
+    }
+    .tag{
+      font:500 clamp(1.02rem,4vw,1.3rem)/1.4 'Playfair Display',serif;
+      color:#fff6e2;
+      letter-spacing:.03em;
+    }
+    .date{
+      display:inline-block;
+      margin-top:20px;
+      padding:8px 18px;
+      border-top:1px solid rgba(229,195,108,.45);
+      border-bottom:1px solid rgba(229,195,108,.45);
+      color:#fff0ce;
+      letter-spacing:.16em;
+      font-size:.84rem;
+      text-transform:uppercase;
+    }
+    .date-day{
+      margin-top:10px;
+      font:500 clamp(1.02rem,4vw,1.26rem)/1.4 'Playfair Display',serif;
+      color:#f4d57b;
+      letter-spacing:.04em;
+    }
+
+    /* Sections */
+    .section{
+      max-width:880px;
+      margin:auto;
+      padding:68px 20px;
+      scroll-margin-top:52px;
+    }
+    .section h2{
+      text-align:center;
+      font:600 clamp(1.4rem,4.5vw,1.65rem) 'Playfair Display',serif;
+      color:var(--green);
+      letter-spacing:.08em;
+      margin:0 0 10px;
+    }
+    .section-ornament{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      margin-bottom:24px;
+      color:var(--gold);
+    }
+    .section-ornament::before,.section-ornament::after{
+      content:'';
+      width:44px;
+      height:1px;
+      background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    }
+    .motif-inline{
+      width:30px;
+      height:30px;
+      display:block;
+      flex:none;
+    }
+
+    /* 3. Blessing */
+    .blessing-card{
+      background:linear-gradient(180deg,rgba(251,245,232,.92),rgba(245,237,217,.88));
+      border:1px solid rgba(183,139,56,.5);
+      outline:3px double rgba(183,139,56,.45);
+      outline-offset:5px;
+      padding:34px 22px;
+      text-align:center;
+      position:relative;
+    }
+    .blessing{
+      text-align:center;
+      font:500 clamp(1.04rem,3.6vw,1.4rem)/1.95 'Noto Serif Malayalam',serif;
+      color:var(--maroon);
+    }
+    .blessing p{margin:0}
+    .blessing .english{
+      font:italic 400 clamp(.98rem,3.2vw,1.12rem)/1.75 'Playfair Display',serif;
+      color:var(--muted);
+      margin-top:16px;
+    }
+
+    /* 4. Countdown */
+    .countlabel{
+      text-align:center;
+      font:italic 1.05rem 'Playfair Display',serif;
+      margin-bottom:24px;
+      color:var(--muted);
+    }
+    .timer{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:8px;
+      max-width:620px;
+      margin:auto;
+    }
+    .timebox{
+      position:relative;
+      overflow:hidden;
+      background:var(--paper);
+      border:3px double var(--gold);
+      box-shadow:inset 0 0 0 1px rgba(117,47,54,.18),0 6px 16px rgba(48,42,32,.07);
+      padding:18px 4px 16px;
+      text-align:center;
+    }
+    .timebox::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background-size:cover;
+      background-repeat:no-repeat;
+      opacity:.34;
+      mix-blend-mode:multiply;
+      -webkit-mask-image:radial-gradient(ellipse at 50% 34%,#000 18%,rgba(0,0,0,.6) 52%,transparent 90%);
+      mask-image:radial-gradient(ellipse at 50% 34%,#000 18%,rgba(0,0,0,.6) 52%,transparent 90%);
+    }
+    .timebox:nth-child(1)::before{background-image:linear-gradient(#fbf5e840,#fbf5e880),url('countdown-photo-1.jpeg');background-position:50% 24%}
+    .timebox:nth-child(2)::before{background-image:linear-gradient(#fbf5e840,#fbf5e880),url('countdown-photo-2.jpeg');background-position:50% 18%}
+    .timebox:nth-child(3)::before{background-image:linear-gradient(#fbf5e840,#fbf5e880),url('countdown-photo-3.jpeg');background-position:50% 20%}
+    .timebox:nth-child(4)::before{background-image:linear-gradient(#fbf5e840,#fbf5e880),url('countdown-photo-4.jpeg');background-position:50% 18%}
+    .timebox b,.timebox span{position:relative;z-index:1}
+    .timebox b{
+      display:block;
+      color:var(--maroon);
+      font:600 clamp(1.45rem,6vw,2.25rem)/1.1 'Playfair Display',serif;
+    }
+    .timebox span{
+      display:block;
+      margin-top:5px;
+      font-size:.64rem;
+      font-weight:600;
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      color:#6f5c3a;
+    }
+
+    /* 5. Celebrations */
+    .events{display:grid;gap:20px}
+    .event{
+      background:
+        repeating-linear-gradient(0deg,#f5ead0,#f5ead0 28px,#ebdcb8 29px,#f5ead0 30px);
+      border:1px solid #a78950;
+      outline:4px double #c4a65d;
+      outline-offset:4px;
+      padding:26px 20px;
+      text-align:center;
+      position:relative;
+    }
+    .event-icon{
+      width:30px;
+      height:30px;
+      margin:0 auto 8px;
+      display:block;
+    }
+    .event h3{
+      margin:0 0 8px;
+      font:600 1.32rem/1.35 'Playfair Display','Noto Serif Malayalam',serif;
+      color:var(--maroon);
+    }
+    .event p{
+      margin:0;
+      font-size:.96rem;
+      color:var(--ink);
+      letter-spacing:.03em;
+    }
+
+    /* 6. Hanging Jasmine Photo Gallery */
+    .gallery-sub{
+      text-align:center;
+      font:italic 1rem 'Playfair Display',serif;
+      color:var(--muted);
+      margin:0 0 18px;
+    }
+    .gallery-wrap{
+      position:relative;
+      padding-top:16px;
+    }
+    .gallery-garland{
+      display:block;
+      width:100%;
+      max-width:820px;
+      height:34px;
+      margin:0 auto -12px;
+      pointer-events:none;
+    }
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:12px 10px;
+      position:relative;
+      padding:0 2px;
+    }
+    .hanging-photo{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      position:relative;
+      transform-origin:top center;
+      animation:sway 4.8s ease-in-out infinite alternate;
+    }
+    .hanging-photo:nth-child(2n){animation-delay:-1.7s}
+    .hanging-photo:nth-child(3n){margin-top:24px;animation-delay:-3.1s}
+    .hang-line{
+      height:22px;
+      width:1px;
+      background:linear-gradient(180deg,var(--green),var(--gold));
+    }
+    .flower-knot{
+      display:inline-grid;
+      place-items:center;
+      width:18px;
+      height:18px;
+      margin:-3px 0 -4px;
+      z-index:2;
+      color:var(--jasmine);
+      font-size:.82rem;
+      text-shadow:0 1px 3px rgba(24,60,45,.65);
+    }
+    .photo-frame{
+      width:100%;
+      padding:4px;
+      background:var(--jasmine);
+      border:1px solid #bd984d;
+      box-shadow:0 6px 14px rgba(73,53,25,.16);
+      transition:transform .25s ease,box-shadow .25s ease;
+    }
+    .photo-frame:hover{
+      transform:translateY(-2px);
+      box-shadow:0 10px 18px rgba(73,53,25,.22);
+    }
+    .photo-frame button{
+      display:block;
+      width:100%;
+      padding:0;
+      border:0;
+      background:none;
+      cursor:zoom-in;
+    }
+    .photo-frame img{
+      width:100%;
+      aspect-ratio:4/5;
+      object-fit:cover;
+      object-position:center 22%;
+      display:block;
+    }
+
+    /* 7. Footer */
+    .footer{
+      text-align:center;
+      background:linear-gradient(180deg,var(--green),#10291e);
+      color:#fff1d1;
+      padding:34px 20px 30px;
+      border-top:5px double var(--gold);
+    }
+    .footer-crest{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      margin-bottom:12px;
+    }
+    .footer-crest::before,.footer-crest::after{
+      content:'';
+      width:34px;
+      height:1px;
+      background:linear-gradient(90deg,transparent,rgba(229,195,108,.65),transparent);
+    }
+    .footer-kuda{
+      width:34px;
+      height:28px;
+      display:block;
+      opacity:.9;
+    }
+    .footer-thanks{
+      margin:0 auto 12px;
+      max-width:500px;
+      font:italic 400 1.05rem/1.6 'Playfair Display',serif;
+      color:#fff6e2;
+    }
+    .family-line{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      align-items:center;
+      gap:6px 14px;
+      font:500 .98rem/1.5 'Playfair Display',serif;
+      color:var(--gold-bright);
+    }
+    .family-line span{white-space:nowrap}
+    .family-line strong{
+      font:600 .68rem/1 'DM Sans',sans-serif;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:rgba(255,241,209,.7);
+      margin-right:5px;
+    }
+    .family-dot{color:rgba(229,195,108,.55)}
+    .footer-flowers{
+      color:rgba(255,241,209,.65);
+      letter-spacing:.35em;
+      font-size:.8rem;
+      margin-top:14px;
+    }
+    @media(max-width:520px){.family-dot{display:none}}
+
+    /* Fixed mute button */
+    .audio-toggle{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:35;
+      width:44px;
+      height:44px;
+      border-radius:50%;
+      border:1px solid #d5b967;
+      background:var(--green);
+      color:#fff0c7;
+      font-size:1.1rem;
+      box-shadow:0 4px 14px rgba(0,0,0,.28);
+      cursor:pointer;
+      display:grid;
+      place-items:center;
+    }
+    .audio-toggle[aria-pressed="true"]{
+      background:var(--maroon);
+      color:rgba(255,240,199,.8);
+    }
+
+    /* Lightbox */
+    .lightbox{
+      position:fixed;
+      inset:0;
+      background:rgba(7,19,13,.94);
+      display:none;
+      place-items:center;
+      z-index:50;
+      padding:20px;
+    }
+    .lightbox.open{display:grid}
+    .lightbox .close{
+      position:absolute;
+      top:18px;
+      right:18px;
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      border:1px solid #d5b967;
+      background:var(--green);
+      color:#fff0c7;
+      font-size:1.5rem;
+      line-height:1;
+      cursor:pointer;
+      display:grid;
+      place-items:center;
+    }
+    .lightbox img{
+      max-width:94vw;
+      max-height:86vh;
+      border:5px double var(--gold);
+      box-shadow:0 16px 40px rgba(0,0,0,.55);
+    }
+
+    @keyframes sway{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
+    @keyframes flameFlicker{from{transform:scale(1.03) rotate(-1.2deg)}to{transform:scale(1.11) rotate(1.2deg)}}
+
+    @media(min-width:640px){
+      .timer{gap:14px}
+      .events{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(min-width:740px){
+      .gallery{grid-template-columns:repeat(6,minmax(0,1fr));gap:0 16px}
+      .hanging-photo:nth-child(even){margin-top:18px}
+      .hanging-photo:nth-child(3n){margin-top:28px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{
+        animation:none!important;
+        transition:none!important;
+        scroll-behavior:auto!important;
+      }
+    }
+  </style>
+</head>
+<body class="locked">
+  <!-- Reusable inline SVG Kerala traditional motifs (no external images) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="motif-kalasam" viewBox="0 0 64 64">
+      <path d="M32 10c-5 2-9 6-9 11 0 3 2 5 9 5s9-2 9-5c0-5-4-9-9-11z" fill="#752f36"/>
+      <path d="M22 25c-7-4-12-2-15 2 5 1 9 3 13 5zm20 0c7-4 12-2 15 2-5 1-9 3-13 5z" fill="#183c2d"/>
+      <path d="M25 22c-4-7-10-8-14-6 4 3 8 7 11 10zm14 0c4-7 10-8 14-6-4 3-8 7-11 10z" fill="#2c5e43"/>
+      <path d="M21 28h22l-2 4c5 4 7 10 5 16-2 5-7 8-14 8s-12-3-14-8c-2-6 0-12 5-16z" fill="#d4ae62" stroke="#8a6421" stroke-width="1.6"/>
+      <path d="M21 28h22M19 42h26" stroke="#752f36" stroke-width="1.6" fill="none"/>
+      <rect x="22" y="56" width="20" height="4" rx="1.5" fill="#b78b38"/>
+    </symbol>
+    <symbol id="motif-ola-kuda" viewBox="0 0 80 64">
+      <path d="M40 8v48" stroke="#d4ae62" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="40" cy="7" r="3" fill="#e5c36c"/>
+      <path d="M8 34c8-15 20-21 32-21s24 6 32 21c-6-2-12-2-16 1-5-3-11-3-16 0-5-3-11-3-16 0-4-3-10-3-16-1z" fill="#c79f4b" stroke="#8d6620" stroke-width="1.5"/>
+      <path d="M40 13L24 35M40 13l16 22M40 13v22" stroke="#8d6620" stroke-width="1.1" opacity=".65"/>
+    </symbol>
+    <symbol id="motif-banana-leaf" viewBox="0 0 160 180">
+      <path d="M22 172C20 112 50 48 136 14c-8 62-36 118-98 152z" fill="#23543b"/>
+      <path d="M22 172C48 118 84 64 136 14" stroke="#6ea072" stroke-width="2.4" fill="none"/>
+      <path d="M44 132l32-12M58 106l36-13M74 80l34-12M92 56l26-9" stroke="#6ea072" stroke-width="1.2" opacity=".7" fill="none"/>
+    </symbol>
+    <symbol id="motif-nilavilakku-small" viewBox="0 0 48 64">
+      <path d="M24 6c3 4 4 7 0 11-4-4-3-7 0-11z" fill="#e5a724"/>
+      <path d="M13 21h22l-3 5H16z" fill="#d4ae62"/>
+      <path d="M22 26h4v18h-4z" fill="#b78b38"/>
+      <ellipse cx="24" cy="48" rx="12" ry="4" fill="#d4ae62"/>
+      <path d="M10 54h28l-3 4H13z" fill="#b78b38"/>
+    </symbol>
+  </svg>
+
+  <audio id="celebrationAudio" src="celebration-song.mp4" loop preload="auto"></audio>
+  <button class="audio-toggle" id="audioToggle" type="button" aria-label="Mute music" aria-pressed="false">♫</button>
+
+  <div class="frame">
+    <!-- 1. Opening lamp screen -->
+    <div id="welcome" role="button" tabindex="0" aria-label="Tap to light the lamp and open the invitation">
+      <div class="lamp-wrap">
+        <div class="lamp-halo"></div>
+        <!-- Traditional Kerala Nilavilakku -->
+        <svg class="lamp-svg" viewBox="0 0 120 180" aria-hidden="true">
+          <g class="lamp-flames">
+            <path d="M60 12c7 11 8 20 0 27-8-7-7-16 0-27z" fill="#ffdf76"/>
+            <path d="M60 19c3 6 4 11 0 16-4-5-3-10 0-16z" fill="#fffdf3"/>
+            <path d="M35 30c5 8 5 14 0 19-5-5-5-11 0-19z" fill="#f3b63a"/>
+            <path d="M85 30c5 8 5 14 0 19-5-5-5-11 0-19z" fill="#f3b63a"/>
+          </g>
+          <path d="M60 36l-4 13h8z" fill="#d9b25c"/>
+          <path d="M28 50c12 8 52 8 64 0l-6 9c-14 6-38 6-52 0z" fill="#d9b25c" stroke="#8e651c" stroke-width="1.4"/>
+          <path d="M55 59h10l-1 22h-8z" fill="#c3963c"/>
+          <ellipse cx="60" cy="84" rx="11" ry="4" fill="#e6c46d"/>
+          <path d="M56 88h8l2 48H54z" fill="#b98a32"/>
+          <ellipse cx="60" cy="112" rx="9" ry="3.5" fill="#e6c46d"/>
+          <path d="M32 146c10-10 46-10 56 0l6 8H26z" fill="#d9b25c" stroke="#8e651c" stroke-width="1.4"/>
+          <rect x="24" y="154" width="72" height="6" rx="2.5" fill="#a87a27"/>
+        </svg>
+      </div>
+      <p>Tap to light the lamp</p>
+      <div class="welcome-sub">തിരി തെളിയിക്കൂ</div>
+    </div>
+
+    <div class="kasavu-weave" aria-hidden="true"></div>
+
+    <!-- Sticky Navigation -->
+    <nav class="topbar" aria-label="Section navigation">
+      <div class="nav">
+        <a href="#countdown">Countdown</a>
+        <a href="#celebrations">Celebrations</a>
+        <a href="#gallery">Gallery</a>
+      </div>
+    </nav>
+
+    <main>
+      <!-- 2. Full-screen Hero -->
+      <section class="hero">
+        <div class="arch" aria-hidden="true"></div>
+        <svg class="hero-garland" viewBox="0 0 600 54" aria-hidden="true">
+          <path d="M10 4c95 34 195 34 290 4 95 30 195 30 290-4" stroke="#6d8a55" stroke-width="2.4" fill="none"/>
+          <g fill="#fffdf6" stroke="#d9d1b8" stroke-width=".7">
+            <circle cx="52" cy="16" r="4.5"/><circle cx="105" cy="25" r="5"/><circle cx="160" cy="27" r="5"/><circle cx="215" cy="22" r="4.8"/><circle cx="265" cy="13" r="4.5"/>
+            <circle cx="335" cy="13" r="4.5"/><circle cx="385" cy="22" r="4.8"/><circle cx="440" cy="27" r="5"/><circle cx="495" cy="25" r="5"/><circle cx="548" cy="16" r="4.5"/>
+          </g>
+          <g fill="#e5a724">
+            <circle cx="160" cy="34" r="3"/><circle cx="300" cy="12" r="3.5"/><circle cx="440" cy="34" r="3"/>
+          </g>
+        </svg>
+        <svg class="hero-leaf left" aria-hidden="true"><use href="#motif-banana-leaf"/></svg>
+        <svg class="hero-leaf right" aria-hidden="true"><use href="#motif-banana-leaf"/></svg>
+
+        <div class="hero-inner">
+          <svg class="hero-crest" aria-hidden="true"><use href="#motif-ola-kuda"/></svg>
+          <div class="portrait">
+            <img src="samiksha-portrait.jpeg" alt="Samiksha in traditional attire">
+          </div>
+          <div class="hero-jasmine" aria-hidden="true">✿ ✿ ✿</div>
+          <h1>ഋതുമംഗളം</h1>
+          <div class="tag">Blossoming with Grace · Samiksha</div>
+          <div class="date">20 December 2026 · 8:00 AM</div>
+          <div class="date-day">Sunday</div>
+        </div>
+      </section>
+
+      <!-- 3. Malayalam Family Blessing & English Invitation -->
+      <section class="section" aria-label="Family blessing">
+        <div class="section-ornament" aria-hidden="true">
+          <svg class="motif-inline"><use href="#motif-kalasam"/></svg>
+        </div>
+        <div class="blessing-card">
+          <div class="blessing">
+            <p>സ്നേഹവും അനുഗ്രഹവും നിറഞ്ഞ ഈ മംഗളനാളിൽ, സമീക്ഷയുടെ പുതിയ യാത്രയ്ക്ക് ഹൃദയം നിറഞ്ഞ ആശംസകൾ.<br>സന്തോഷവും ഐശ്വര്യവും എന്നും കൂട്ടായിരിക്കട്ടെ.</p>
+            <p class="english">Please join our family to bless Samiksha and share in the joy of her special day.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Live Countdown -->
+      <section class="section" id="countdown">
+        <h2>Counting down</h2>
+        <div class="section-ornament" aria-hidden="true">
+          <svg class="motif-inline"><use href="#motif-nilavilakku-small"/></svg>
+        </div>
+        <div class="countlabel">Counting down to her special day</div>
+        <div class="timer">
+          <div class="timebox"><b id="days">—</b><span>Days</span></div>
+          <div class="timebox"><b id="hours">—</b><span>Hours</span></div>
+          <div class="timebox"><b id="minutes">—</b><span>Minutes</span></div>
+          <div class="timebox"><b id="seconds">—</b><span>Seconds</span></div>
+        </div>
+      </section>
+
+      <!-- 5. Celebrations (No venue, map, directions, or RSVP) -->
+      <section class="section" id="celebrations">
+        <h2>Celebrations</h2>
+        <div class="section-ornament" aria-hidden="true">
+          <svg class="motif-inline"><use href="#motif-kalasam"/></svg>
+        </div>
+        <div class="events">
+          <article class="event">
+            <svg class="event-icon" aria-hidden="true"><use href="#motif-nilavilakku-small"/></svg>
+            <h3>മംഗളചടങ്ങ് · Ceremony</h3>
+            <p>Sunday, 20 December 2026 · 8:00 AM</p>
+          </article>
+          <article class="event">
+            <svg class="event-icon" aria-hidden="true"><use href="#motif-kalasam"/></svg>
+            <h3>A warm breakfast at our home</h3>
+            <p>Sunday, 20 December 2026 · After the ceremony</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. Hanging Jasmine Photo Gallery -->
+      <section class="section" id="gallery">
+        <h2>Moments to treasure</h2>
+        <div class="section-ornament" aria-hidden="true">
+          <svg class="motif-inline"><use href="#motif-ola-kuda"/></svg>
+        </div>
+        <p class="gallery-sub">Little glimpses of a day wrapped in love</p>
+        <div class="gallery-wrap">
+          <svg class="gallery-garland" viewBox="0 0 800 36" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M12 6Q200 34 400 8Q600 34 788 6" stroke="#61734d" stroke-width="2.2" fill="none"/>
+            <g fill="#fffdf6" stroke="#d5cab0" stroke-width=".6">
+              <circle cx="70" cy="14" r="4"/><circle cx="145" cy="20" r="4.3"/><circle cx="220" cy="21" r="4.3"/><circle cx="295" cy="17" r="4"/>
+              <circle cx="400" cy="8" r="4.5"/>
+              <circle cx="505" cy="17" r="4"/><circle cx="580" cy="21" r="4.3"/><circle cx="655" cy="20" r="4.3"/><circle cx="730" cy="14" r="4"/>
+            </g>
+          </svg>
+          <div class="gallery">
+            <div class="hanging-photo"><span class="hang-line"></span><span class="flower-knot" aria-hidden="true">✿</span><div class="photo-frame"><button type="button" aria-label="Enlarge photo 1: Samiksha in a pink hooded top"><img src="samiksha-gallery-1.jpeg" alt="Samiksha in a pink hooded top" loading="lazy"></button></div></div>
+            <div class="hanging-photo"><span class="hang-line"></span><span class="flower-knot" aria-hidden="true">✿</span><div class="photo-frame"><button type="button" aria-label="Enlarge photo 2: Samiksha smiling on a swing in pattu pavadai"><img src="samiksha-gallery-2.jpeg" alt="Samiksha smiling on a swing in pattu pavadai" style="object-position:center 56%" loading="lazy"></button></div></div>
+            <div class="hanging-photo"><span class="hang-line"></span><span class="flower-knot" aria-hidden="true">✿</span><div class="photo-frame"><button type="button" aria-label="Enlarge photo 3: Samiksha in pattu pavadai with folded hands"><img src="samiksha-gallery-3.jpeg" alt="Samiksha in pattu pavadai with folded hands" loading="lazy"></button></div></div>
+            <div class="hanging-photo"><span class="hang-line"></span><span class="flower-knot" aria-hidden="true">✿</span><div class="photo-frame"><button type="button" aria-label="Enlarge photo 4: Samiksha seated in a pink top"><img src="samiksha-gallery-4.jpeg" alt="Samiksha seated in a pink top" loading="lazy"></button></div></div>
+            <div class="hanging-photo"><span class="hang-line"></span><span class="flower-knot" aria-hidden="true">✿</span><div class="photo-frame"><button type="button" aria-label="Enlarge photo 5: Samiksha in a pink jacket and bangles"><img src="samiksha-gallery-5.jpeg" alt="Samiksha in a pink jacket and bangles" loading="lazy"></button></div></div>
+            <div class="hanging-photo"><span class="hang-line"></span><span class="flower-knot" aria-hidden="true">✿</span><div class="photo-frame"><button type="button" aria-label="Enlarge photo 6: Samiksha smiling in a cream lace dress"><img src="samiksha-gallery-6.jpeg" alt="Samiksha smiling in a cream lace dress" loading="lazy"></button></div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 7. Footer -->
+    <footer class="footer">
+      <div class="footer-crest" aria-hidden="true">
+        <svg class="footer-kuda"><use href="#motif-ola-kuda"/></svg>
+      </div>
+      <p class="footer-thanks">With gratitude, we look forward to celebrating with you.</p>
+      <div class="family-line">
+        <span><strong>Parents</strong> Shaji &amp; Saumya</span>
+        <span class="family-dot" aria-hidden="true">·</span>
+        <span><strong>Brothers</strong> Shaamyak &amp; Saunak</span>
+      </div>
+      <div class="footer-flowers" aria-hidden="true">✿ ❀ ✿</div>
+    </footer>
+    <div class="kasavu-weave" aria-hidden="true"></div>
+  </div>
+
+  <!-- Photo Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged photo" aria-hidden="true">
+    <button class="close" type="button" aria-label="Close photo">×</button>
+    <img alt="Enlarged celebration photo">
+  </div>
+
+  <script>
+    const targetDate = new Date('2026-12-20T08:00:00+05:30');
+    function updateCountdown() {
+      let remaining = Math.max(0, targetDate - Date.now());
+      const days = Math.floor(remaining / 86400000);
+      remaining %= 86400000;
+      const hours = Math.floor(remaining / 3600000);
+      remaining %= 3600000;
+      const minutes = Math.floor(remaining / 60000);
+      const seconds = Math.floor(remaining / 1000) % 60;
+      document.getElementById('days').textContent = days;
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const song = document.getElementById('celebrationAudio');
+    song.volume = 0.5;
+    song.loop = true;
+    song.addEventListener('ended', () => {
+      song.currentTime = 0;
+      song.play().catch(() => {});
+    });
+
+    const welcome = document.getElementById('welcome');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let lampLit = false;
+
+    function lightLamp() {
+      if (lampLit) return;
+      lampLit = true;
+      welcome.classList.add('lit');
+      song.play().catch(() => {});
+      const revealDelay = reducedMotion ? 0 : 480;
+      setTimeout(() => {
+        welcome.classList.add('gone');
+        welcome.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('locked');
+      }, revealDelay);
+    }
+
+    welcome.addEventListener('click', lightLamp);
+    welcome.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        lightLamp();
+      }
+    });
+
+    const toggle = document.getElementById('audioToggle');
+    toggle.addEventListener('click', () => {
+      song.muted = !song.muted;
+      if (!song.muted && song.paused && lampLit) song.play().catch(() => {});
+      toggle.textContent = song.muted ? '♪' : '♫';
+      toggle.setAttribute('aria-pressed', String(song.muted));
+      toggle.setAttribute('aria-label', song.muted ? 'Unmute music' : 'Mute music');
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = lightbox.querySelector('img');
+    const lightboxClose = lightbox.querySelector('.close');
+    let lastTrigger = null;
+
+    function openLightbox(trigger, img) {
+      lastTrigger = trigger;
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt || 'Enlarged celebration photo';
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      lightboxClose.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      if (lastTrigger) {
+        lastTrigger.focus();
+        lastTrigger = null;
+      }
+    }
+
+    document.querySelectorAll('.photo-frame button').forEach((btn) => {
+      btn.addEventListener('click', () => openLightbox(btn, btn.querySelector('img')));
+    });
+    lightbox.addEventListener('click', (e) => {
+      if (e.target !== lightboxImg) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+  </script>
+</body>
+</html>
